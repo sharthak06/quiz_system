@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vanilla JS Quiz System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <main class="app-container">
+        <header>
+            <h1>QuizMaster <span class="badge">Lite</span></h1>
+        </header>
+
+        <section id="view-login" class="view active">
+            <h2>Select Your Role</h2>
+            <div class="role-cards">
+                <button id="btn-admin-login" class="card-btn admin-theme">
+                    <div class="icon">⚙️</div>
+                    <span>Login as Admin</span>
+                </button>
+                <button id="btn-user-login" class="card-btn user-theme">
+                    <div class="icon">🎓</div>
+                    <span>Take Quiz</span>
+                </button>
+            </div>
+        </section>
+
+        <section id="view-admin" class="view hidden">
+            <div class="view-header">
+                <h2>Admin Dashboard</h2>
+                <button id="btn-admin-home" class="btn-text">Log Out</button>
+            </div>
+            
+            <div class="admin-panel">
+                <form id="admin-form" class="form-card">
+                    <h3>Add New Question</h3>
+                    <div class="form-group">
+                        <label>Question Text</label>
+                        <input type="text" id="inp-question" placeholder="e.g., What is 2 + 2?" required>
+                    </div>
+                    
+                    <div class="options-grid">
+                        <input type="text" id="inp-opt1" placeholder="Option A" required>
+                        <input type="text" id="inp-opt2" placeholder="Option B" required>
+                        <input type="text" id="inp-opt3" placeholder="Option C" required>
+                        <input type="text" id="inp-opt4" placeholder="Option D" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Correct Answer</label>
+                        <select id="inp-correct" required>
+                            <option value="0">Option A</option>
+                            <option value="1">Option B</option>
+                            <option value="2">Option C</option>
+                            <option value="3">Option D</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">Save Question</button>
+                </form>
+
+                <div class="question-list-container">
+                    <h3>Existing Questions</h3>
+                    <ul id="admin-question-list" class="styled-list">
+                        </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-user-welcome" class="view hidden">
+            <div class="welcome-card">
+                <h2>Ready to test your knowledge?</h2>
+                <p id="quiz-info-text">Loading details...</p>
+                <button id="btn-start-quiz" class="btn-primary btn-large">Start Quiz</button>
+                <button id="btn-user-back" class="btn-text">Go Back</button>
+            </div>
+        </section>
+
+        <section id="view-quiz" class="view hidden">
+            <div class="progress-container">
+                <div class="progress-labels">
+                    <span id="progress-text">Question 1 of 5</span>
+                    <span id="score-text">Score: 0</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div id="progress-bar-fill" class="progress-bar-fill"></div>
+                </div>
+            </div>
+
+            <div class="quiz-card">
+                <h3 id="question-text">Question goes here?</h3>
+                <div id="options-container" class="options-list">
+                    </div>
+            </div>
+        </section>
+
+        <section id="view-result" class="view hidden">
+            <div class="result-card">
+                <div class="score-circle">
+                    <span id="final-score">0</span>
+                    <span class="total">/ 0</span>
+                </div>
+                <h2>Quiz Completed!</h2>
+                <p id="result-message">Good job!</p>
+                
+                <div class="action-buttons">
+                    <button id="btn-restart" class="btn-primary">Restart Quiz</button>
+                    <button id="btn-home" class="btn-secondary">Back to Home</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
